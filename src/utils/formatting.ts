@@ -3,7 +3,7 @@ export function normalizeQuote(quote: string) {
 }
 
 function removeAccentsAndDiacritics(str: string) {
-  const str2 = str.replace(/ø/g, "o").replace(/Ø/g, "O");
+  const str2 = str.replaceAll("ø", "o").replaceAll("Ø", "O");
 
   if (str2.normalize) {
     return str2.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
