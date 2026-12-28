@@ -5,19 +5,20 @@ type ViewParams = {
 };
 
 type ViewProps = {
-  params: ViewParams;
+  params: Promise<ViewParams>;
 };
 
 const domain = "cryptoquote-five.vercel.app";
 
 export async function generateMetadata(props: ViewProps) {
-  const { content, author } = await getData(props.params.id);
+  const { id } = await props.params;
+  const { content, author } = await getData(id);
 
   return {
     openGraph: {
       title: `Quote by ${author}`,
       description: content,
-      url: `https://${domain}/view/${props.params.id}`,
+      url: `https://${domain}/view/${id}`,
       type: "website",
       images: [
         {
@@ -32,7 +33,8 @@ export async function generateMetadata(props: ViewProps) {
 }
 
 export default async function View(props: ViewProps) {
-  const { content, author } = await getData(props.params.id);
+  const { id } = await props.params;
+  const { content, author } = await getData(id);
 
   return (
     <main>

@@ -1,3 +1,4 @@
+import { describe, expect, it } from "@jest/globals";
 import { cleanup, render } from "@testing-library/react";
 import { focusNextEmptyInput, focusPreviousInput } from "../src/utils/focus";
 

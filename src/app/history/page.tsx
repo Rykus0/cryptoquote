@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { startTransition, useEffect, useState } from "react";
 import Link from "next/link";
 import { getHistory, type GameHistory } from "@/app/state/storage";
 import { Timer } from "../components/Timer";
@@ -10,7 +10,9 @@ export default function History() {
   const [history, setHistory] = useState<GameHistory>([]);
 
   useEffect(() => {
-    setHistory(getHistory() ?? []);
+    startTransition(() => {
+      setHistory(getHistory() ?? []);
+    });
   }, []);
 
   return (
