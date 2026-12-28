@@ -1,5 +1,5 @@
 import {
-  useEffect,
+  useMemo,
   useRef,
   useState,
   memo,
@@ -25,10 +25,17 @@ type CryptoquoteProps = {
 
 export function Cryptoquote(props: CryptoquoteProps) {
   const quoteRef = useRef<HTMLDivElement>(null);
-  const [encryptedQuote, setEncryptedQuote] = useState<string>("");
-  const [encryptedAuthor, setEncryptedAuthor] = useState<string>("");
-  const [letterFrequency, setLetterFrequency] = useState<Map<string, number>>(
-    new Map()
+  const encryptedQuote = useMemo(
+    () => applyCypher(normalizeQuote(props.quote), props.cypher),
+    [props.quote, props.cypher]
+  );
+  const encryptedAuthor = useMemo(
+    () => applyCypher(normalizeQuote(props.author), props.cypher),
+    [props.author, props.cypher]
+  );
+  const letterFrequency = useMemo(
+    () => getLetterFrequencies(encryptedQuote + encryptedAuthor),
+    [encryptedQuote, encryptedAuthor]
   );
   const [currentLetter, setCurrentLetter] = useState<string>("");
 
@@ -61,15 +68,6 @@ export function Cryptoquote(props: CryptoquoteProps) {
       focusPreviousInput(quoteRef.current);
     }
   }
-
-  useEffect(() => {
-    setEncryptedQuote(applyCypher(normalizeQuote(props.quote), props.cypher));
-    setEncryptedAuthor(applyCypher(normalizeQuote(props.author), props.cypher));
-  }, [props.cypher, props.quote, props.author]);
-
-  useEffect(() => {
-    setLetterFrequency(getLetterFrequencies(encryptedQuote + encryptedAuthor));
-  }, [encryptedQuote, encryptedAuthor]);
 
   return (
     <div ref={quoteRef} className={styles.quote}>

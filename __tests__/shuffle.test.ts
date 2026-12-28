@@ -1,3 +1,4 @@
+import { describe, expect, it } from "@jest/globals";
 import shuffle from "../src/utils/shuffle";
 
 describe("Shuffle Utility", () => {

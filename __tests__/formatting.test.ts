@@ -1,3 +1,4 @@
+import { describe, expect, it } from "@jest/globals";
 import { normalizeQuote, getLetterFrequencies } from "../src/utils/formatting";
 
 describe("normalizeQuote", () => {

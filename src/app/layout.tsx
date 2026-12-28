@@ -1,6 +1,7 @@
 import "./globals.css";
 import Link from "next/link";
 import { Inter } from "next/font/google";
+import type { ReactNode } from "react";
 import { Analytics } from "@vercel/analytics/react";
 import LogoIcon from "@/app/components/icons/LogoIcon";
 import pkg from "../../package.json";
@@ -30,7 +31,7 @@ export const metadata = {
 export default function RootLayout({
   children,
 }: {
-  children: React.ReactNode;
+  children: ReactNode;
 }) {
   return (
     <html lang="en">

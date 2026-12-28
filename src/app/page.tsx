@@ -1,14 +1,8 @@
 "use client";
 
-import {
-  useEffect,
-  useReducer,
-  useRef,
-  type ChangeEvent,
-  type Reducer,
-} from "react";
+import { useEffect, useReducer, useRef, type ChangeEvent } from "react";
 import reducer, { initialState } from "@/app/state/reducer";
-import { ActionType, type Action, type State } from "@/app/state/types";
+import { ActionType } from "@/app/state/types";
 import { loadGame } from "@/app/state/storage";
 import Button from "@/app/components/Button";
 import Confetti from "@/app/components/Confetti";
@@ -22,12 +16,14 @@ import styles from "./page.module.css";
 
 async function getQuote() {
   try {
-    const response = await fetch("https://api.quotable.io/random");
+    const response = await fetch("https://dummyjson.com/quotes/random");
     const data = await response.json();
+
+    console.log(data);
 
     return {
       id: data._id,
-      quote: data.content,
+      quote: data.quote,
       author: data.author,
     };
   } catch (error) {
@@ -38,21 +34,25 @@ async function getQuote() {
 }
 
 export default function Home() {
-  const [state, dispatch] = useReducer<Reducer<State, Action>>(
-    reducer,
-    initialState
+  const [state, dispatch] = useReducer(reducer, initialState);
+  const timer = useRef<ReturnType<typeof window.setInterval> | undefined>(
+    undefined,
   );
-  const timer = useRef<ReturnType<typeof setInterval>>();
 
   async function newGame() {
     dispatch({ type: ActionType.Loading });
 
-    const quoteData = await getQuote();
+    try {
+      const quoteData = await getQuote();
 
-    if (quoteData) {
-      dispatch({ type: ActionType.NewGame, payload: quoteData });
-    } else {
+      if (quoteData) {
+        dispatch({ type: ActionType.NewGame, payload: quoteData });
+      } else {
+        dispatch({ type: ActionType.LoadError });
+      }
+    } catch (error) {
       dispatch({ type: ActionType.LoadError });
+      console.error(error);
     }
   }
 
@@ -112,7 +112,10 @@ export default function Home() {
       </div>
 
       {state.completeWithError && (
-        <p role="alert" aria-live="polite">
+        <p
+          role="alert"
+          aria-live="polite"
+        >
           <b>So close!</b> There is at least one mistake.
         </p>
       )}
@@ -120,7 +123,10 @@ export default function Home() {
       {state.win ? (
         <div>
           <Confetti />
-          <Quote quote={state.quote} author={state.author} />
+          <Quote
+            quote={state.quote}
+            author={state.author}
+          />
           <Share content={`${state.quote} — ${state.author}`} />
         </div>
       ) : (
